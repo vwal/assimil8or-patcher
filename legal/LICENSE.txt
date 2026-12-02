@@ -1,0 +1,70 @@
+ASSIMIL8OR CUSTOM FIRMWARE - ORIGINAL ADDITIONS
+Custom MIT-style non-commercial license, version 1.1 - 29 November 2026
+Copyright (c) 2026 vwal, for original contributions only.
+
+1. Scope
+
+These terms cover the original firmware additions and publication material
+in this release for which vwal holds the licensing rights (the Covered Work).
+FEATURE_ATTRIBUTION.md identifies those contributions. Brandon Tallent's and
+Emilie Gillet's contributions remain available under their respective MIT
+licenses, including the commercial permissions in those licenses. Rossum
+Electro-Music retains its rights to the stock firmware and its other work.
+Earlier grants for copies already received under other terms remain valid.
+
+2. Permission to use, modify and share
+
+Permission is granted, free of charge, to use, study, copy, modify, merge
+and redistribute the Covered Work and derivatives in source or compiled form
+under the conditions below. Keep the copyright, attribution and license
+notices, identify your modifications, and pass on these permissions and
+conditions for the Covered Work and your modifications to it.
+
+3. Non-commercial distribution
+
+You may distribute the Covered Work and derivatives free of charge. You may
+not sell them, charge for access, or bundle them with paid software or
+hardware, except under section 4 or separate permission from the relevant
+rights holder. Voluntary donations are welcome if access and use are free.
+
+4. Commercial permission for Rossum Electro-Music
+
+vwal grants Rossum Electro-Music, the manufacturer of Assimil8or, a worldwide,
+non-exclusive, royalty-free right to use, copy, modify and incorporate the
+Covered Work into its official Assimil8or firmware, and to reproduce, license,
+distribute and sell that firmware under Rossum's own terms, including updates
+and copies supplied with its hardware. No further permission from vwal is
+required. Rossum may engage contractors and authorize distributors to exercise
+these rights on its behalf for that integration and distribution. Recipients
+may receive, use and transfer those official products under Rossum's terms.
+
+For this official integration and distribution, this grant takes precedence
+over the downstream-terms condition in section 2, the no-sale condition in
+section 3 and the community distribution instructions in section 6. Keep
+applicable copyright, attribution and license notices with the official
+firmware or in its accompanying documentation. This grant covers only rights
+vwal holds and does not change the terms of any upstream contribution.
+
+5. Music, performances and services
+
+You may use the Covered Work to make and sell music, recordings, performances
+and other audio work. You retain the rights to your output. You may charge
+for independent support services when the software itself remains available
+without payment and the service is optional.
+
+6. Community firmware distribution
+
+There is no requirement to publish firmware source. Community redistributors
+may share the patch or the browser patcher and require each user to supply
+their own official stock firmware. This license grants the community no right
+to distribute Rossum's original firmware or a complete patched image
+containing it.
+
+7. Warranty and liability
+
+THE COVERED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHORS AND
+COPYRIGHT HOLDERS SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE COVERED WORK OR ITS
+USE, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE.

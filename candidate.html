@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firmware patcher · 3.04+c1 · Assimil8or</title><meta name="description" content="Create the matching app and extension locally from stock Assimil8or 3.04.">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="assets/favicon.svg">
+<script src="assets/theme.js"></script><link rel="stylesheet" href="assets/site.css"><script defer src="assets/candidate-data.js"></script><script defer src="assets/engine.js"></script><script defer src="assets/candidate.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="mast" id="top"><div class="bar">
+<a class="brand" href="index.html"><img alt="" width="28" height="28" src="assets/favicon.svg">Assimil8or</a>
+<nav class="pages" aria-label="Page navigation"><a href="index.html">Firmware</a><a href="manual.html">Visual manual</a></nav>
+<nav class="project-nav" aria-label="Other firmware projects"><details class="firmware-projects"><summary>Other projects by me</summary><ul>
+<li><a href="https://vwal.github.io/morphagene-patcher/">Morphagene mod</a></li>
+<li><a href="https://vwal.github.io/seal-eggs-redux/">Sealegs mod <small>Seal Eggs Redux</small></a></li>
+<li><a href="https://vwal.github.io/bitbox-mkii-patcher/">Bitbox MkII mod</a></li>
+<li><a href="https://vwal.github.io/helical-cuh-patcher/">Helical + CUH mod</a></li></ul></details></nav>
+<button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-label="Night mode" aria-checked="false" hidden><span class="theme-track" aria-hidden="true"></span>Night mode</button>
+</div></header><main id="main" class="shell candidate"><p class="back"><a href="index.html#patcher">← Release page</a></p><div class="candidate-layout"><section><p class="eyebrow">Assimil8or 3.04+c1</p><h1>Firmware patcher</h1>
+<p class="lede">Build the matched boot files for <strong>3.04+c1</strong> from a copy of Rossum’s stock firmware. Your file stays in this browser.</p>
+<div class="testinfo"><strong>Build 8aee5dcec731b276</strong></div>
+<p><a href="https://www.rossum-electro.com/pages/downloads">Get Assimil8or 3.04 from Rossum ↗</a></p></section><section class="patchbox" aria-label="Prepare release firmware">          <div class="file-zone" id="file-zone">
+            <span class="file-symbol" aria-hidden="true">↓</span>
+            <label class="file-picker" for="firmware-file">
+              <span class="choose-button">Choose firmware file</span>
+              <input class="visually-hidden" id="firmware-file" type="file" accept=".zip,application/zip,application/octet-stream" aria-describedby="file-help">
+            </label>
+            <p id="file-help">or drop the official ZIP or extracted <code>app</code> here</p>
+            <p class="file-requirement">Official 3.04 · 637,648 bytes (extracted app)</p>
+          </div>
+
+          <div class="selected-file" id="selected-file" hidden>
+            <span class="selected-icon" aria-hidden="true">A8</span>
+            <span class="selected-description"><strong id="selected-name"></strong><small id="selected-size"></small></span>
+            <button class="text-button" id="clear-file" type="button">Clear</button>
+          </div>
+
+          <div class="status-message" id="status-message" role="status" aria-live="polite" aria-atomic="true">Choose an official 3.04 ZIP or its extracted app.</div>
+
+          <ol class="progress-list" id="progress-list" aria-label="Patch verification progress">
+            <li id="stage-input" data-state="pending"><span class="step-marker" aria-hidden="true">1</span><span><strong>Verify original</strong><small>Match the official 3.04 SHA-256</small></span><span class="step-state">Waiting</span></li>
+            <li id="stage-patch" data-state="pending"><span class="step-marker" aria-hidden="true">2</span><span><strong>Apply customizations</strong><small>Create app + its matching extension</small></span><span class="step-state">Waiting</span></li>
+            <li id="stage-output" data-state="pending"><span class="step-marker" aria-hidden="true">3</span><span><strong>Verify result</strong><small>Check both output SHA-256 hashes</small></span><span class="step-state">Waiting</span></li>
+          </ol>
+
+          <button class="primary-button" id="apply-patch" type="button" disabled>Apply patch <span aria-hidden="true">→</span></button>
+          <div class="download-result" id="download-result" hidden>
+            <p><strong>Verified and ready.</strong> Your original file is unchanged.</p>
+            <a class="download-button" id="download-file" download="assimil8or-3.04+c1-8aee5dcec731b276.zip">Download firmware pair <span aria-hidden="true">↓</span></a>
+            <p class="download-note">The ZIP contains <code>app</code>, <code>ext-8aee5dcec731b276.bin</code>, installation instructions and license notices. Copy <strong>both firmware files</strong> to the duplicate rear card, alongside its original <code>MLO</code>.</p>
+            <p class="download-note">This page creates files; it does not update your module. <a href="index.html#installation">Rear-card installation steps.</a> </p>
+          </div>
+
+          <noscript><p class="noscript-message">JavaScript is required to verify and patch the firmware locally. No file is uploaded.</p></noscript></section></div></main><footer class="footer"><div class="shell"><div><div class="foot-brand">Assimil8or <span>/ custom firmware</span></div>
+<p>An independent community modification for Rossum Electro-Music’s Assimil8or. Developed with AI assistance in code, testing, and documentation.</p>
+<p class="foot-nav"><a href="index.html#credits">Credits</a><a href="legal/LICENSE.txt">License</a><a href="legal/THIRD_PARTY_NOTICES.txt">Third-party notices</a><a href="#top">Back to top ↑</a></p></div><a class="coffee-button" href="https://www.buymeacoffee.com/vwal" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee — support vwal (opens in a new tab)">
+              <svg class="coffee-cup" viewBox="0 0 36 44" aria-hidden="true" focusable="false">
+                <path d="M7 12h22l-3 27H10z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M8 7h20l2 5H6z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M12 3h12l3 4H9z" fill="#000000"/>
+                <path d="M9 21h18l-1 10H10z" fill="#FFDD00" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span>Buy me a coffee</span>
+            </a></div></footer></body></html>

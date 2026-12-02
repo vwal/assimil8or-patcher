@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom firmware 3.04+c1 · Assimil8or</title><meta name="description" content="Scrubbable loops, pitch-preserving Speed and expanded sound design for Assimil8or. Browse the visual manual and printable guides.">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="assets/favicon.svg">
+<script src="assets/theme.js"></script><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast" id="top"><div class="bar">
+<a class="brand" href="index.html"><img alt="" width="28" height="28" src="assets/favicon.svg">Assimil8or</a>
+<nav class="pages" aria-label="Page navigation"><a href="index.html" aria-current="page">Firmware</a><a href="manual.html">Visual manual</a></nav>
+<nav class="project-nav" aria-label="Other firmware projects"><details class="firmware-projects"><summary>Other projects by me</summary><ul>
+<li><a href="https://vwal.github.io/morphagene-patcher/">Morphagene mod</a></li>
+<li><a href="https://vwal.github.io/seal-eggs-redux/">Sealegs mod <small>Seal Eggs Redux</small></a></li>
+<li><a href="https://vwal.github.io/bitbox-mkii-patcher/">Bitbox MkII mod</a></li>
+<li><a href="https://vwal.github.io/helical-cuh-patcher/">Helical + CUH mod</a></li></ul></details></nav>
+<button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-label="Night mode" aria-checked="false" hidden><span class="theme-track" aria-hidden="true"></span>Night mode</button>
+</div></header><main id="main" class="shell home"><section class="hero" aria-labelledby="page-title">
+  <div class="hero-copy"><p class="eyebrow">Unofficial firmware · Rossum Electro-Music</p>
+    <h1 id="page-title">Assimil8or<br><span>custom firmware.</span></h1>
+    <p class="release-line"><span>3.04+c1</span> First public release</p>
+    <p class="lede">Scrub a loop by hand, play it across the keyboard at a fixed speed, or let one zone fade into the next. Resample the selected channel or stereo pair straight into the next available zone.</p>
+    <p class="byline">This edition combines our playback and performance controls with <a href="https://github.com/brandon-tallent/assimil8or-extended-firmware">Brandon Tallent’s extended firmware</a>, including Grain, Time Lock, EQ, filters, mix effects and Locutus MIDI control.</p>
+    <div class="actions"><a class="button primary" href="manual.html">Open visual manual <span aria-hidden="true">→</span></a><a class="button secondary" href="#features">Explore features</a></div>
+  </div>
+  <div class="panel-preview">
+    <div class="preview-cap"><span>Front-panel preview</span><span>128 × 128 OLED</span></div>
+    <div class="panel-stage"><img id="preview-image" width="128" height="128" src="assets/screens/01-speed-off-wrap.png" alt="Speed &amp; Loop display with Speed off and loop travel set to Wrap"></div>
+    <div class="preview-bottom"><div class="screen-tabs" role="group" aria-label="Preview a module screen" hidden>
+      <button type="button" data-screen="speed" aria-pressed="true">Speed</button><button type="button" data-screen="filter" aria-pressed="false">Filter</button><button type="button" data-screen="grain" aria-pressed="false">Grain</button></div>
+      <a id="screen-route" href="manual.html#speed-loop">PITCH → Speed &amp; Loop <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+<nav class="jump" aria-label="Release page sections"><a href="#guides">Guides &amp; quick cards</a><a href="#installation">Install &amp; revert</a><a href="#patcher">Firmware patch</a><a href="#features">Feature credits</a><a href="#vinculum">A8 Vinculum</a></nav>
+<aside class="safe" aria-labelledby="safe-heading"><span class="sd-icon" aria-hidden="true"></span><div><h2 id="safe-heading">An easy-to-reverse modification</h2>
+<p>Assimil8or runs its firmware from the rear microSD card. This method does not flash the module. Keep the original boot card and use a bootable duplicate for the custom firmware. To return to stock, power down, insert the original card, and power up again.</p></div></aside>
+<section class="resources" id="guides"><div class="section-title"><p class="eyebrow">Documentation</p><h2>At the module</h2></div><div class="guide-grid">
+<article class="guide-item visual"><h3>Visual manual</h3><p>Follow the panel buttons through their pages, with actual OLED captures beside the controls they explain.</p><a href="manual.html">Read online <span aria-hidden="true">→</span></a></article>
+<article class="guide-item"><h3>Reference guide</h3><p>A 29-page reference for playback, effects, preferences and MIDI, with a screen-by-screen guide to the front panel.</p><div class="paper-links"><a href="print/assimil8or-3.04-c1-reference-letter.pdf" aria-label="Reference guide PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c1-reference-a4.pdf" aria-label="Reference guide PDF, ISO A4">ISO A4 ↓</a></div></article>
+<article class="guide-item"><h3>Quick card</h3><p>A one-page map of the button cycles and hold gestures. Print it to keep beside the rack.</p><div class="paper-links"><a href="print/assimil8or-3.04-c1-quick-card-letter.pdf" aria-label="Quick card PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c1-quick-card-a4.pdf" aria-label="Quick card PDF, ISO A4">ISO A4 ↓</a></div></article>
+</div>
+<p class="technical-links">Technical references <a href="PREFERENCES.txt">Preferences and defaults</a> · <a href="PRESET_FORMAT.md">Preset fields</a> · <a href="PROTOCOL.md">Locutus MIDI protocol</a></p></section>
+<section class="feature-catalog" id="features" aria-labelledby="features-title">
+  <h2 id="features-title">What’s new over stock 3.04</h2>
+  <p class="feature-intro">Each feature is credited to this edition, to Brandon Tallent, or to both where we extended his work.</p>
+  <div class="feature-grid">
+    <article class="feature-group" id="feature-loops">
+      <h3>Scrubbing &amp; loop editing</h3>
+      <dl>
+        <dt>Scrub &amp; ScrIn <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Scrub starts playback inside the loop. ScrIn plays from the sample start and catches the playhead as it enters the loop. Move the loop live with DATA 2. SMOOTH gives these two modes a gentler transition.</dd>
+        <dt>Backward scrub &amp; ping-pong <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>When the moving loop end catches the playhead, choose a short playing window at the edge or a restart from the loop start. Set loop travel to Ping-pong to alternate direction at the boundaries, including with Speed or Grain.</dd>
+        <dt>Waveform zoom &amp; fine scrub <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Press and turn DATA 1 to zoom as far as one source frame per display column. Local vertical scaling reveals quiet detail. Hold DATA 1 and turn DATA 2 for fine boundary edits. Hold LOOP MODE to reposition the pot for another sweep.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-timing">
+      <h3>Pitch, timing &amp; grains</h3>
+      <dl>
+        <dt>Pitch-preserving Speed <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Our Speed control builds on Tallent’s grain engine. Set 1/64×–64×. Follow Pitch scales the pitched playback rate. Fixed keeps movement at the chosen rate as MIDI notes or pitch CV change the tuning. Stereo-aligned overlaps reduce flanging in Speed-only playback.</dd>
+        <dt>Grain &amp; Grain CV <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent’s engine layers up to eight grains, with CV control of size, overlap, spray and more. We gave manual Grain and Speed independent controls. Use either or combine them on one active channel or stereo pair.</dd>
+        <dt>Time Lock <span class="feature-origin" data-origin="tallent">Brandon Tallent</span></dt>
+        <dd>Retune rhythmic loops while keeping their hits in time. Use the loop’s own tempo, a percentage of it, MIDI or CV clock, or follow channel 1. Each zone can have its own beat count.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-transitions">
+      <h3>Envelopes &amp; zone transitions</h3>
+      <dl>
+        <dt>Triggered AHD &amp; repeat <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Give each trigger a timed Attack, Hold and Decay. While latched, repeat on each audio loop or let the envelope cycle at its own rate. Choose Native AR for the stock envelope.</dd>
+        <dt>Zone Tail &amp; Re-attack <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Let the outgoing zone keep playing and fade for up to three seconds as the next zone begins. Independently restart the incoming attack on a held zone change. Tails work with ordinary playback, Speed and Grain.</dd>
+        <dt>Mutual choke groups <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Assign channels to any of eight groups. Trigger one member to stop the others with a short fade, as with open and closed hi-hats. A linked stereo pair acts as one voice.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-mix">
+      <h3>Tone, dynamics &amp; mix effects</h3>
+      <dl>
+        <dt>EQ &amp; multimode filter <span class="feature-origin" data-origin="tallent">Brandon Tallent</span></dt>
+        <dd>Shape a whole channel or override an individual zone with three-band EQ, a high-pass stage and a resonant multimode filter. Assign CV to tone controls and offset the right filter cutoff on a stereo pair.</dd>
+        <dt>Channel &amp; mix compressors <span class="feature-origin" data-origin="tallent">Brandon Tallent</span></dt>
+        <dd>Use drive, makeup gain and parallel compression on each channel and the mix outputs. A channel or the Sample input can drive the sidechain.</dd>
+        <dt>Reverb, chorus &amp; tempo delay <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent’s shared effects add reverb, gated reverb, chorus and tempo-synced ping-pong delay to the mix outputs, with pre/post sends per channel. We added independent Reverb and Delay bypass with fade-out and retained settings, and DATA 2 editing on the effects pages. Fog adds a gently moving stereo tail derived from Émilie Gillet’s Mutable Instruments Beads reverb.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-panel">
+      <h3>Front panel &amp; resampling</h3>
+      <dl>
+        <dt>DATA 2 soft pickup <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Enable pickup to catch the stored value before a change takes effect. The triangle points toward it, a bar appears as you approach, and a dot confirms the lock. The same shapes work in High Contrast.</dd>
+        <dt>High Contrast &amp; panel shortcuts <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent added a white high-contrast display, fine and coarse editing and reset gestures. We added directional DATA 2 switching on supported On/Off fields, a neutral Pitch notch, and hold-DATA 1 shortcuts for neutral Pitch and Speed Off.</dd>
+        <dt>Resample the selected channel <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent’s recorder captures a channel or its linked stereo pair. Our shortcut works from any page. Hold SAMPLE and tap SAMPLING SETUP, tap SAMPLE again to stop, then choose OK to place the verified take in the next empty zone or Erase to discard it.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-remote">
+      <h3>Card, presets &amp; MIDI</h3>
+      <dl>
+        <dt>Folder loading &amp; preset editing <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent sped up folder loads and made extended settings follow native copy, clone and zone operations. We carry our added fields through those operations and check the complete preset or preferences write before reporting success. Removing a zone over MIDI keeps its WAV available to other presets.</dd>
+        <dt>Global preferences <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Tune pickup sensitivity, approach width and indicator timeout in <code>prefs.yml</code>. Set scrub smoothing, backward hold or restart, and Speed alignment or spray there too. Soft Pickup can also be switched on the module.</dd>
+        <dt>Locutus MIDI remote control <span class="feature-origin" data-origin="extended">Tallent + this edition</span></dt>
+        <dd>Tallent’s SysEx interface edits presets, browses and auditions samples, transfers small WAVs, reads waveforms and screen pixels, operates the panel and controls recording. Our additions include Speed readback and automation for Speed reference, loop travel and choke groups.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="install-grid" id="installation"><div class="instructions"><p class="eyebrow">Installation</p><h2>Prepare a spare boot card</h2>
+<ol><li><strong>Back up both cards.</strong> Keep the working rear card and a copy of your front-card samples and presets. Start with a bootable duplicate of the rear card.</li>
+<li><strong>Build the matching pair.</strong> Supply your own official Assimil8or 3.04 ZIP or its extracted <code>app</code> to the browser patcher. It checks the stock file and verifies both outputs locally.</li>
+<li><strong>Fit the duplicate with power off.</strong> Copy <code>app</code> and its matching <code>ext-….bin</code> to the root of the duplicate, alongside its existing <code>MLO</code>. Keep the generated extension filename. Eject the card, insert it in the rear slot, then power up.</li>
+<li><strong>Check the extension loaded.</strong> Open PITCH and press again to reach Speed &amp; Loop. To revert, power down and refit the original rear card. You can also restore the stock <code>app</code> on a bootable duplicate. Keep separate copies of custom presets when returning to stock.</li></ol>
+</div><aside class="release-box" id="patcher"><p class="eyebrow">Firmware patch</p><h3>3.04+c1</h3><p>Build <strong><code>8aee5dcec731b276</code></strong></p>
+<a class="button primary" href="candidate.html">Open firmware patcher <span aria-hidden="true">→</span></a>
+<a class="stock-link" href="https://www.rossum-electro.com/pages/downloads">Stock 3.04 from Rossum ↗</a></aside></section>
+<section class="vinculum" id="vinculum"><img src="assets/vinculum.png" alt="" width="70" height="70"><div><p class="eyebrow">Companion app · Coming soon</p><h2>A8 Vinculum</h2><p>Vinculum is our desktop preset manager for Assimil8or. It supports this custom firmware’s preset settings and module preferences, including Scrub, Speed, Grain, filters, EQ, envelopes, zone transitions and mix effects. Audition a preset with MIDI notes and pitch bend before moving it to the front card.</p></div></section>
+<section class="credits" id="credits"><h2>Credits &amp; licenses</h2><p>Brandon Tallent created the extended firmware and its original screen-by-screen guide. His work is MIT-licensed. The grain engine and the Fog stereo reverb draw on Émilie Gillet’s work on Mutable Instruments Beads. Rossum Electro-Music created Assimil8or and the stock firmware. This community edition is maintained independently by vwal.</p>
+<p>Our original additions use a <a href="legal/LICENSE.txt">custom MIT-style non-commercial license</a>. You can use, modify and share them freely, including to make music commercially. Rossum Electro-Music has express permission to incorporate, modify and commercially distribute our work in its official Assimil8or firmware and updates. Brandon Tallent’s and Émilie Gillet’s contributions retain their respective MIT licenses.</p>
+<p class="foot-nav"><a href="https://github.com/brandon-tallent/assimil8or-extended-firmware">Tallent’s project ↗</a><a href="https://brandon-tallent.github.io/assimil8or-extended-firmware/manual.html">Tallent’s manual ↗</a><a href="legal/FEATURE_ATTRIBUTION.md">Feature attribution</a><a href="legal/LICENSE.txt">Original-additions license</a><a href="legal/THIRD_PARTY_NOTICES.txt">MIT notices</a></p></section>
+<script defer src="assets/preview.js"></script>
+</main><footer class="footer"><div class="shell"><div><div class="foot-brand">Assimil8or <span>/ custom firmware</span></div>
+<p>An independent community modification for Rossum Electro-Music’s Assimil8or. Developed with AI assistance in code, testing, and documentation.</p>
+<p class="foot-nav"><a href="index.html#credits">Credits</a><a href="legal/LICENSE.txt">License</a><a href="legal/THIRD_PARTY_NOTICES.txt">Third-party notices</a><a href="#top">Back to top ↑</a></p></div><a class="coffee-button" href="https://www.buymeacoffee.com/vwal" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee — support vwal (opens in a new tab)">
+              <svg class="coffee-cup" viewBox="0 0 36 44" aria-hidden="true" focusable="false">
+                <path d="M7 12h22l-3 27H10z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M8 7h20l2 5H6z" fill="#ffffff" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M12 3h12l3 4H9z" fill="#000000"/>
+                <path d="M9 21h18l-1 10H10z" fill="#FFDD00" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span>Buy me a coffee</span>
+            </a></div></footer></body></html>

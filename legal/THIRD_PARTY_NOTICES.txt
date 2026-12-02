@@ -1,0 +1,99 @@
+THIRD-PARTY NOTICES - ASSIMIL8OR CUSTOM FIRMWARE 3.04+c1
+Build 8aee5dcec731b276
+
+This independent merged edition includes substantial code and features by
+Brandon Tallent. His original work remains under the MIT license below.
+This is not a release by Brandon Tallent and implies no endorsement by him.
+Project: https://github.com/brandon-tallent/assimil8or-extended-firmware
+
+MIT License
+
+Copyright (c) 2026 Brandon Tallent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MUTABLE INSTRUMENTS BEADS / EMILIE GILLET
+
+Grain window shapes, stereo spread and grain stealing follow Emilie Gillet's
+Mutable Instruments Beads. The extension implements these concepts in its own
+fixed-point code. The Beads notice is retained here for that adaptation.
+Source: https://github.com/pichenettes/eurorack/tree/master/beads
+
+Copyright 2017 Emilie Gillet.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ROSSUM ELECTRO-MUSIC
+
+Assimil8or and Locutus are Rossum Electro-Music products. This project is
+unofficial, unaffiliated with and not endorsed by Rossum Electro-Music.
+The original firmware, bootloader, disassembly and manuals are not distributed
+in this package and are not covered by these licenses. The browser uses the
+user's own official file to create local output. Those output files contain
+Rossum code and are not public release assets.
+
+ORIGINAL ADDITIONS
+
+See LICENSE.txt and the release page feature credits for the separately licensed original
+contributions. Third-party permissions, including MIT commercial permissions,
+remain intact. These notices accompany both the patcher and its local ZIP output.
+
+
+FOG REVERB
+
+/*
+ * Adapted from beads/dsp/fx/reverb.h and fx_engine.h in Mutable Instruments
+ * eurorack, revision f4cfa7697095a28d292bff758beb51deb49b5a86.
+ * Copyright 2014 Emilie Gillet.
+ * Fixed-point adaptation of the Bitbox FX3 Fog port, 2026 vwal.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */

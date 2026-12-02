@@ -1,0 +1,180 @@
+ASSIMIL8OR 3.04+c1 · MODULE PREFERENCES
+
+Location: prefs.yml at the root of the REAR boot card (0:/prefs.yml).
+These are global module preferences, not front-card preset parameters.
+
+Soft Pickup is OFF when the key is absent. To enable it on the module:
+Utilities > Preferences > Soft Pickup (below High Contrast), press DATA 1,
+choose On, then press DATA 1 again to save. This choice survives reboot.
+Soft Pickup and High Contrast also accept directional DATA 2 inside their
+edit popup: clockwise for On, counterclockwise for Off, after about 0.5% of
+full travel. Press DATA 1 to save. Tiny motion is ignored and slow motion
+accumulates. This works with pickup On or Off; no pickup marker appears.
+The movement buffer is fixed in this build and adds no prefs.yml key.
+
+The module now saves its native and custom settings together. During a save it
+uses A8V-YAML.* files beside prefs.yml. Reopening the rear card on the module
+lets the firmware recover an interrupted replacement. The same mechanism
+protects prstNNN.yml in each front-card preset folder. If a save still fails
+on a damaged card, keep a copy of the directory, including the recovery files.
+
+Power down the module before removing the rear card. Edit prefs.yml as plain
+text, eject the card from the computer, and return it to the module before
+powering up. Keep the five native lines and your HighContrast choice. The
+following example gives the defaults for SoftPickup and the nine file-only
+settings.
+
+SoftPickup : 0
+PickupSensitivity : 100
+PickupApproachWidth : 10
+PickupIndicatorTimeout : 1500
+ScrubSmoothingDecay : 253
+ScrubLeftHoldMs : 0
+ScrubLeftWindowMs : 8
+ScrubLeftRestart : 0
+SpeedSprayMs : 5
+SpeedAlign : 1
+
+Use SoftPickup : 1 to enable pickup.
+
+KEY                         DEFAULT   RANGE       MEANING
+SoftPickup                  0         0..1        0 Off / 1 On
+PickupSensitivity           100       1..1000     Percent of the tested cap
+PickupApproachWidth         10        1..100      Percent of full knob travel
+PickupIndicatorTimeout      1500      100..10000  Milliseconds
+ScrubSmoothingDecay          253       0..255      Retained fraction / 256
+ScrubLeftHoldMs              0         -1,0..5000 Left-scrub hold in milliseconds
+ScrubLeftWindowMs            8         1..50      Advancing tail window, ms
+ScrubLeftRestart             0         0..1       Restart on moving loop-end contact
+SpeedSprayMs                5         0..2000    Internal Speed-only Spray, ms
+SpeedAlign                  1         0..1       Speed-only waveform alignment
+HighContrast                0         0..1        Existing all-white display
+
+PickupSensitivity controls the maximum pickup radius for dense parameters.
+100 means 0.1% of full knob travel; 50 means 0.05%; 200 means 0.2%. Increasing
+it can make acquisition easier; decreasing it requires a closer approach.
+The radius always stays inside the stored value's own quantization bucket,
+so a narrow bucket (for example fine pitch) may already be tighter than the
+configured cap. Sparse selectors/On-Off fields retain their native buckets.
+Crossing the target still acquires during fast movements. This is not ADC
+smoothing, an acquisition delay, or a change to the parameter's scale.
+
+PickupApproachWidth measures remaining travel to pickup, beyond the actual
+acquisition radius. At 10, the marker turns yellow and gains its bar within
+10% of travel. Once approaching, it returns to green after backing out to
+12% (20% hysteresis). Both thresholds scale with the setting. At 100 the
+approach feedback effectively covers the entire travel. The triangle stays
+in the same position when its bar appears. High Contrast keeps the shapes
+and shows them in white.
+
+PickupIndicatorTimeout applies after acquisition and after the latest
+movement while waiting. It never releases an acquired parameter: it only
+hides the marker. Context changes, another control changing the value, or
+turning pickup Off also hide it. Off restores direct DATA 2 operation on
+value controls; added On/Off switches retain their directional movement buffer;
+turning it On again arms fresh pickup even if the field has not changed.
+
+ScrubSmoothingDecay retains n/256 of the discontinuity correction per audio
+sample. 253 is exactly the tested scrub decay. 252 matches the normal-mode
+coefficient; 254 is roughly 1.5 times the default decay duration; 255 roughly
+three times. 0 clears the retained correction immediately. This value only
+applies to Scrub and ScrIn with SMOOTH On. Normal loop modes and SMOOTH Off
+retain their previous processing. This is offset decay, not a two-head
+crossfade, and it does not delay the scrub target or queue loop movements.
+
+With ScrubLeftRestart set to 0, ScrubLeftHoldMs enables following the end of a left-moving loop in Scrub or
+ScrIn after it catches the playhead inside. The loop must move without
+changing length. 0 preserves existing behavior. A positive value sets the
+maximum duration in milliseconds from first contact; continued movement does
+not restart it. -1 continues until the gesture stops. A timed expiry cannot
+rearm during that gesture. Stopping for about 50 ms, resizing or reversing
+releases either mode. Normal loop modes and forward scrubbing are unchanged.
+
+ScrubLeftWindowMs controls the short section that plays near the moving end.
+Playback advances naturally inside this window; crossing its boundary jumps
+back within the window and uses the existing SMOOTH setting. This replaces
+the earlier fixed-point hold that could produce near-DC output and abrupt
+level changes. Both timed and until-stopped holds use this advancing window.
+The default is 8 ms of current transport time, configurable from 1 to 50 ms,
+with a minimum of four sample frames and a maximum of the current loop length.
+Pitch and SPEED changes adjust the sample span. Negative transport plays the
+window in its native direction; zero transport remains stationary. No cursor
+movements are queued. Try 4, 8 and 16 ms by ear; short windows can still sound
+buzzy, and smoothing/Grain texture remain separate controls.
+
+ScrubLeftRestart is an optional alternative to the end-window behavior above.
+1 restarts the read position at the loop start only when the end of a left-moving,
+constant-length loop catches the playhead in Scrub, or ScrIn after entry.
+Movement that leaves the playhead inside the loop preserves its playback progress;
+the envelope is not retriggered. Reverse
+sample playback retains its reversed buffer; negative transport starts at the
+opposite edge so it can advance in its actual direction. No movements are queued.
+Ping-pong yields on the contact frame and resumes from the relocated position. Speed
+and Grain receive the new transport position through their existing scrub path;
+their grains/smoothing can still affect the audible transition.
+While enabled, ScrubLeftHoldMs and ScrubLeftWindowMs remain saved but do not
+control backward movement. 0 (default) restores them: use ScrubLeftHoldMs -1
+to follow the moving end until scrubbing stops, or a positive value for a timed
+follow. ScrubLeftHoldMs 0 disables this extra following behavior. Normal loop modes and
+forward scrubbing are unchanged. Older firmware ignores this key and may drop
+it when rewriting prefs.yml. Set this option in the file.
+
+SpeedSprayMs sets the total random starting-position span for Speed-only
+stretching when SpeedAlign is 0 and Grain is Off, using the existing Spray scale: each unit is 48 source
+frames (1 ms at 48 kHz). The default 5 spans 240 source frames, roughly -2.5 to
++2.5 ms at 48 kHz, clamped to the sample region. At 96 kHz this same span is
+2.5 ms total. Both
+stereo sides use the same offset and stereo spread stays zero. This reduces
+regular overlap cancellation without adding a queue to playhead movement.
+Try 0, 2, 5 and 10 ms; larger values create more obvious random texture.
+0 removes the random offset. Compare identical sample,
+Pitch, Speed and envelope settings after rebooting for each preference change.
+Grain On uses its saved Spray and CV instead; this preference never changes
+those controls or the independently stored Grain/Speed switches. Speed Off
+and exact relative 1x with Grain Off retain native audio after the transition.
+This setting needs the matching extension and applies globally to whichever
+channel or stereo pair owns Speed. It is not stored in front-card presets.
+
+SpeedAlign enables waveform-aligned overlaps for Speed-only playback:
+1 (default) searches near each expected grain origin for a matching waveform;
+0 restores the preceding Spray-based Speed path, including SpeedSprayMs.
+With alignment On, SpeedSprayMs is retained but not used. Manual Grain On
+always uses its own previous texture, Spray and CV; alignment does not apply.
+The alignment searches within +/-720 source frames (+/-15 ms at 48 kHz),
+using one offset for both stereo sides and no stereo crossmix. It falls back
+to the nominal cursor when a match is unsuitable or the context changes.
+Aligned mode uses active window-sum normalization, with a short gain slew
+only during a live handoff from manual/legacy playback. This avoids a step
+when leaving manual Grain without adding a cold-start volume boost.
+Material that does not align, especially noise or frequent captures, can
+therefore sound roughly 4 dB quieter than the previous power-normalized path.
+The search performs bounded work across audio frames. New grains do not wait
+for a search, and discontinuities invalidate pending matches. This adds no
+transport queue; existing 60 ms grain tails and launch timing still apply.
+With alignment On, exact relative 1x remains native; every nonunity step
+uses aligned output through the existing 8 ms slew. This avoids a sustained
+dry/wet mixture of different pitches near 1x. Alignment Off keeps the
+previous two-step blend.
+Fixed Speed at active 1x still processes audio so MIDI/CV pitch changes can
+leave traversal at the recorded rate.
+
+FILE RULES
+- Use unsigned decimal integers (0/1 for switches), with a colon separator.
+  ScrubLeftHoldMs also accepts the exact signed value -1; other negatives and
+  the unsigned spelling 4294967295 are rejected.
+  Key names are case-insensitive; spaces, tabs, CRLF and trailing # comments
+  are accepted. Do not use YAML booleans, quoted strings or decimal fractions.
+- Missing keys use their defaults. Invalid or out-of-range lines are ignored;
+  if there are duplicates, the last valid value wins.
+- Keep this small preferences file below 1,024 bytes. Only complete lines
+  within the first 1,024 bytes are read by the extension preference parser.
+- Saving any Preferences item rewrites the five native values and all eleven
+  extension keys above. Custom numeric values survive that save. Comments and
+  unknown keys are not preserved by the native writer.
+- Stock 3.04 drops unrecognized extension keys when saving. Tallent's
+  firmware supports HighContrast. Other custom keys depend on the firmware
+  that last saved the card. Global preferences are separate from preset extras.
+- High Contrast and scrub smoothing run in the resident app. Pickup, its
+  indicator, and left-scrub holding require the matching ext-<build ID>.bin
+  companion; without it, DATA 2 follows native operation even if SoftPickup
+  is saved as 1, and ScrubLeftHoldMs has no effect.
