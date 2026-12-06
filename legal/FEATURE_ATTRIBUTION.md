@@ -4,6 +4,24 @@ Original additions by vwal use the custom MIT-style non-commercial license in LI
 
 Upstream project: https://github.com/brandon-tallent/assimil8or-extended-firmware
 
+## Polyphonic playing
+
+**Poly groups** (This edition). Link settings across voices and keep individual overrides. Play chords through Locutus or allocate voices from one pitch CV and gate. A stereo pair takes one note. Choose whether to steal busy voices.
+
+**Key splits and octave banks** (This edition). Give bass and lead separate ranges. Track the played note across Normal, Wide or custom zone splits. Bends stay on the selected sample.
+
+**Voice variation and group trim** (This edition). Spread tuning, pan and level by voice. Leave headroom for chords with automatic or manual trim on the mix and effects sends.
+
+## MIDI, MPE and monitoring
+
+**MIDI Mapping** (This edition). Route velocity, note number, CCs, pressure or bend to CV inputs. Set the voltage range, curve and smoothing.
+
+**Single and dual MPE zones** (This edition). Play each note with independent expression. Assign groups to the lower or upper zone and check incoming notes in MPE Monitor.
+
+**Lift to Release** (This edition). Use key release velocity to shorten or lengthen a gated Native AR tail in ordinary Group MIDI or MPE.
+
+**Performance and card handling** (This edition). Check audio timing, panel response and MIDI traffic under Utilities. The module reconnects a reinserted front card automatically and checks the matching rear-card extension at startup.
+
 ## Scrubbing & loop editing
 
 **Scrub & ScrIn** (This edition). Scrub starts playback inside the loop. ScrIn plays from the sample start and catches the playhead as it enters the loop. Move the loop live with DATA 2. SMOOTH gives these two modes a gentler transition.

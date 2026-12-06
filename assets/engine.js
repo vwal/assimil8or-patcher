@@ -91,12 +91,14 @@ function branchTarget(address, word, instruction) {
 function decodePatch(bundle) {
   require(fields(bundle, 'patch,layout'), 'Invalid patch bundle.');
   const {patch, layout} = bundle;
-  require(fields(patch, 'format,base_sha256,overlay,hooks,splices,extension', 'result') && patch.format === 1 &&
+  require(fields(patch, 'format,base_sha256,overlay,hooks,splices,extension', 'result') && patch.format === 2 &&
     patch.base_sha256 === layout.firmware.app_sha256, 'Unsupported patch.');
   const start = number(layout.overlay.start), end = number(layout.overlay.end);
   const overlay = fromHex(patch.overlay);
   require(overlay.length > 0 && overlay.length % WORD_BYTES === 0 && overlay.length <= end - start,
     'Patch overlay escapes its region.');
+
+  checkIdentitySlots(overlay, layout.overlay);
 
   const wanted = new Map(layout.hooks.map(hook => [number(hook.address), hook.instruction]));
   const hooks = new Map();
@@ -138,12 +140,20 @@ function decodePatch(bundle) {
   const header = layout.extension;
   require(extension.length >= header.header_bytes &&
     new TextDecoder().decode(extension.subarray(0, EXTENSION_MAGIC.length)) === EXTENSION_MAGIC, 'Invalid patch extension.');
+  checkIdentitySlots(extension, header);
   const view = new DataView(extension.buffer);
   require(view.getUint32(header.file_bytes_offset, true) === extension.length &&
     extension.length + view.getUint32(header.file_bytes_offset + WORD_BYTES, true) <= header.max_bytes,
     'Patch extension exceeds its reserved range.');
   require(patch.result === undefined || fields(patch.result, 'build_id,app_sha256,extension_sha256'), 'Invalid patch result.');
   return {overlay, hooks, splices, extension, result: patch.result};
+}
+
+function checkIdentitySlots(image, header) {
+  for (const [at, size] of [[header.build_id_offset, BUILD_ID_BYTES], [header.crc_offset, WORD_BYTES]]) {
+    require(Number.isInteger(at) && at >= 0 && at + size <= image.length &&
+      image.subarray(at, at + size).every(byte => byte === 0), 'Missing or nonzero build ID or CRC placeholder.');
+  }
 }
 
 // Returns the patched `app`, its extension image and the build ID.
@@ -155,7 +165,7 @@ async function patchFirmware(file, bundle) {
     `Choose Rossum’s unmodified Assimil8or v${layout.firmware.version} download: the zip, or the app file inside it.`);
   const base = number(layout.firmware.load_address) - APP_HEADER_BYTES;  // address of file offset 0
   const start = number(layout.overlay.start), end = number(layout.overlay.end);
-  const image = stock.slice();
+  const image = new Uint8Array(stock);
   for (const [address, word] of patch.hooks) image.set(word, address - base);
   image.fill(0, start - base, end - base);
   image.set(patch.overlay, start - base);
@@ -167,15 +177,18 @@ async function patchFirmware(file, bundle) {
       at += chunk.length;
     }
   }
-  // The identity record: the build ID is the image's hash with the record's
-  // ID and CRC zero, and the CRC covers the image with only itself zero.
-  const payload = image.subarray(APP_HEADER_BYTES);
-  const buildId = new Uint8Array(await crypto.subtle.digest('SHA-256', payload)).subarray(0, BUILD_ID_BYTES);
+  // Format 2, identical to patcher.py. Both ID and CRC slots are still
+  // blank. The full app has a fixed length, including its loader header.
+  const extension = patch.extension;
+  const tag = new TextEncoder().encode('A8PAIR2\0');
+  const pair = new Uint8Array(tag.length + image.length + extension.length);
+  pair.set(tag);
+  pair.set(image, tag.length);
+  pair.set(extension, tag.length + image.length);
+  const buildId = new Uint8Array(await crypto.subtle.digest('SHA-256', pair)).subarray(0, BUILD_ID_BYTES);
   image.set(buildId, start - base + layout.overlay.build_id_offset);
-  new DataView(image.buffer).setUint32(start - base + layout.overlay.crc_offset, crc32(payload), true);
-  // The extension names the build it links against and carries its own CRC.
-  const extension = patch.extension.slice();
   extension.set(buildId, layout.extension.build_id_offset);
+  new DataView(image.buffer).setUint32(start - base + layout.overlay.crc_offset, crc32(image.subarray(APP_HEADER_BYTES)), true);
   new DataView(extension.buffer).setUint32(layout.extension.crc_offset, crc32(extension), true);
   const id = toHex(buildId);
   if (patch.result) {

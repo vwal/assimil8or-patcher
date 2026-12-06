@@ -1,13 +1,256 @@
-# Assimil8or 3.04+c1 preset format
+# Assimil8or 3.04+c2 preset format
 
-The firmware writes `ExtrasFormat : 18` in Rossum’s `prstNNN.yml` presets.
-Tallent’s EQ, filter, Grain, Time Lock and Mix fields retain their original
-names. Additional fields store Speed, loop travel, choke groups, zone tails,
-zone re-attack and envelope settings. Stock firmware drops unrecognized
-extension lines when saving. The field descriptions below specify which
-defaults are omitted.
+Presets are Rossum's `prstNNN.yml` files with extra lines appended for the
+EQ, filter, grain, Speed and loop travel settings. Rossum's software ignores these lines and
+drops them on save. Lines at their defaults are not written.
 
-`ZoneTail<c>` is the outgoing
+## Shared card presets in formats 19–25
+
+A8 and Vinculum share the same records. Format 20 adds group trim and format 21 adds analog allocation.
+Format 22 adds custom key maps, group ranges and voice variation. Format 23
+shares lower-zone MPE settings between Vinculum and A8. Format 24 adds
+upper-zone settings and simultaneous lower and upper operation. Format 25 adds release velocity (Lift) per group.
+In 3.04+c2,
+[CHANNELS → Poly Groups](manual.html#poly-groups) edits membership, masters and
+per-field overrides. Ordinary linked edits update the actual native and
+extension settings of the member channels. Save and Save As carry those
+values alongside the group data. An explicit group input enables allocation
+on A8. Root, ordinary bend range, bank tracking and stealing come from VPKeys.
+VPMPE and VPMPEUpper supply the member and manager bend ranges for each zone.
+Never infer a group input from the desktop preview channel.
+
+With tracking enabled, a group Note On in Gate Rise reads the allocated
+voice's enabled VPMap and live zone minima. The map needs contiguous
+occupied zones from 1, an in-range source, register centers within ±60
+semitones and strictly descending minima ending at −5 V. Compare the
+unbent key minus root with each internal boundary at 12 semitones/V.
+Negate the boundary for ascending banks. Equality selects the higher
+register. Pitch calculation is unchanged. An unusable map falls back to
+ordinary selection. Manual zone sync retains priority. An active VPCV
+route to Zones CV selects by its voltage instead of the bank map. See [playing banks](manual.html#group-input).
+The earlier Group MIDI build preserves the same format and ignores tracking.
+
+The third VPPoly field was reserved at −1 in earlier format 19 builds.
+Keep −1 and omit VPAnalog for ordinary Locutus operation. Earlier builds can treat active
+routes as unknown shared data. Set all inputs Off with this build and save
+a separate copy before going back. Stock and c1 drop the block on save.
+No live keys, pedal state, bends or rotation positions are written.
+
+Creating a group in a preset without shared records adds VPKeys with Omni,
+root 60, two semitones of bend, bank tracking and stealing enabled. Group
+edits regenerate VPKeys, VPMPE, VPMPEUpper, VPPoly, VPAnalog, VPTrim, VPRange, VPVar, VPLift, VPLocal and the block checksum. Existing group
+order, names and unrelated records survive. Dissolving a group drops its
+name, MPE membership, analog routing, trim, range, Lift and variation. Changed channel modes can remove incompatible voices. An unrecognized
+group layout disables panel editing and leaves that block intact.
+
+Use the matching editor to convert older comment-based presets to shared
+format **before** saving them on A8. A8 does not preserve comments. Back up
+the front card before testing. Stock and 3.04+c1 discard shared settings
+when they save. A file without shared data keeps the c1 output convention,
+format 18 for extension fields or no marker for a stock-only file.
+
+### Records
+
+After the ordinary fields, write one ExtrasFormat marker for the preset,
+followed by the ordinary extension fields and the shared block. Use
+`ExtrasFormat : 25` when any group has nonzero Lift depth or a nondefault
+Lift curve. Always include both MPE rows in format 25, using defaults if
+unused. To return to earlier formats, set every depth to zero and every
+curve to Linear and save a separate copy. Without Lift settings, use
+`ExtrasFormat : 24` when the upper zone has any settings beyond its defaults.
+Write both VPMPE and VPMPEUpper in that case, including a default lower row
+for an upper-only preset. Otherwise use 23 for a nondefault lower row, or
+`ExtrasFormat : 22` for any VPRange, VPVar or custom VPMap, even a disabled
+custom map. Otherwise use 21 if any group has VPAnalog. Otherwise use 20 if
+any group has VPTrim, or 19 if neither record is present. A8 preserves the format of an untouched shared block
+on Save and Save As. A group edit selects the format again.
+
+For a copy compatible with format 22, disable MPE on all groups in
+Vinculum, restore both sets of saved member counts and bend ranges to 15, 48 and 2,
+and check each group's ordinary MIDI or analog input before saving a copy.
+For format 23, clear upper group assignments and reset just the upper defaults.
+Check key ranges when restoring ordinary MIDI. Older builds may reject newer
+formats or lose settings on save.
+
+To go back to format 21, first put split groups on separate inputs or
+switch their inputs off. Restore full key limits and zero all three
+variation amounts. Remove any custom maps in Vinculum. Keep the original.
+
+For a copy compatible with the trim build, switch Analog pitch Off in
+all groups and save separately. Older readers can reject a newer shared
+block or lose settings. For format 19, also set every group's
+Manual level to −12.0 dB and turn Group trim Off before saving.
+Allow for louder playback on firmware without trim.
+
+Each shared line is printable ASCII, two leading spaces, a case-sensitive
+key of at most 15 characters, ` : `, then the value. Use a single space
+between decimal integers. Hex is lowercase. Limit each line to 94 bytes
+before its LF or CRLF. The complete shared block including its header
+must fit in 8192 bytes counting each newline as one LF.
+
+```text
+  ExtrasFormat : 19
+  VPInfo : 3 93f063db
+  VPKeys : 1 60 2 1 0
+  VPPoly1 : 1 3 -1
+  VPCV27 : 1 0 1 -4000 0 0 60 0
+```
+
+`VPInfo` must come first. It holds the count and eight hexadecimal digits
+of standard CRC-32 (zlib) over all subsequent VP lines in file order,
+including indentation and a final LF on each line. The example describes
+a two-voice group on channels 1 and 2. Velocity drives each voice's C input.
+`VPKeys` is required. Formats 23 through 25 require `VPMPE`. Formats 24 and 25 also require
+`VPMPEUpper`. Each MPE key occurs exactly once in its supported formats.
+
+| Key | Fields |
+| --- | --- |
+| `VPKeys` | Desktop fallback MIDI channel (0 omni, 1–16), root note (0–127), bend range (0–48 semitones), track banks and voice stealing. Flags are 0 or 1. |
+| `VPMPE` | Group mask (0–15), member count (1–15), member bend range and manager bend range (each 0–96 semitones). Lower zone, formats 23–25. Defaults `0 15 48 2`. |
+| `VPMPEUpper` | Same four fields and defaults for the upper zone. Formats 24 and 25. |
+| `VPPolyG` | Master channel, member mask including the master, group MIDI input (−1 Off, otherwise 1–16, opposite MPE zones may retain the same fallback input across overlapping ranges). G is 1–4. Group order follows the file. A stereo pair occupies its left voice in the mask. |
+| `VPAnalogG` | One physical pitch jack, 1–24 in 1A, 1B, 1C, 2A through 8C order. Omit when Off. Requires format 21 or later, a matching VPPolyG and its MIDI input set to −1. The master supplies the gate jack. |
+| `VPRangeG` | Inclusive low and high MIDI notes, 0–127, low ≤ high. Requires VPPolyG and format 22 or later. Omit for 0 127. |
+| `VPVarG` | Maximum detune in cents (0–50), pan in percentage points (0–100) and level in tenths of a dB (0–60). Requires VPPolyG and format 22 or later. Omit when all three are zero. |
+| `VPLiftG` | Signed depth in percent (−100…100), curve (0 Linear, 1 Soft, 2 Hard). At most one per existing group G in format 25. Defaults are 0 0. Omit when both are zero. |
+| `VPTrimG` | Group trim mode (0 Off, 1 Auto, 2 Manual) and remembered Manual level in tenths of a dB (−360 to 0). Requires VPPolyG and format 20 or later. Omit only when both values are at their defaults, 0 and −120. |
+| `VPNameGxK` | Group name as UTF-8 hex chunks. The x is literal. |
+| `VPLocalC` | Local override bitset for a member. Byte zero first, low bit first within each byte. Omit trailing zero bytes. [Field numbers](SharedFields.txt) are append-only. |
+| `VPMapC` | Enabled, source zone, center in semitones from the 0 V note (−60…60), signed spacing (±12 or ±24 semitones). Formats 22 and later also accept `enabled 1 0 direction` for custom ranges, where direction is 1 or −1. Ordinary zone voltages and pitch remain in their native fields. |
+| `VPCVN` | Enabled, source, CC number, low and high millivolts (each −5000…5000), curve, reference MIDI note and smoothing in microseconds (0–500000). N is 1–24 for fixed inputs 1A through 8C or 25–27 for per-voice A, B and C. |
+| `VPDeskK` | UTF-8 JSON array of port identifier, port name and poly audition Boolean, encoded as hex chunks. Two-input editors may append the second port identifier, name and upper-remap Boolean. Preserve these desktop records unchanged on A8. |
+| `VPOutside` | Channel mask for allowing loops outside the sample range in the editor. |
+| `VPAutoCZ` | Zone marker hint mask and first 16 hex digits of the signature's SHA-256. |
+
+### Lift to Release
+
+For example, `VPLift1 : 100 0` applies the full linear response to group 1.
+Only a matched MIDI Note Off carries Lift. An explicit 0 is valid. A Note On
+with velocity zero releases normally without Lift. Store the response on
+that voice until its pedal releases. Never transfer it to a replacement note.
+
+For Lift v, use x = (v − 64) / 64 below 64 and (v − 64) / 63 otherwise.
+Soft takes the signed square root of x. Hard takes its signed square.
+Multiply by signed depth / 100 to obtain d. Multiply the gated Native AR
+release time by 3 raised to −d for d below zero, or by 8 raised to −d
+otherwise. Preserve zero and limit the result to the native range (99 s
+maximum). Firmware rounds in the native logarithmic time representation.
+This leaves the saved Release, note attack, pitch and CV assignments intact.
+Physical gates, one-shots and Triggered AHD use their ordinary timing.
+
+### MPE zones
+
+`VPMPE : 3 15 48 2` enables groups 1 and 2, with MIDI channel 1 as
+manager, channels 2 through 16 as members, ±48 semitones of individual
+bend and ±2 of global bend. Include the row in the VPInfo count and CRC.
+Bit G−1 identifies VPPolyG regardless of record order. Every set bit
+must name an existing group. A zero mask disables MPE and can retain
+nondefault settings for later.
+
+For example, `VPMPE : 1 7 48 2` and `VPMPEUpper : 2 7 48 2` assign
+group 1 to channels 1–8 and group 2 to channels 16–9. Channel 16 manages
+the upper zone. Members descend from 15. Include both rows in the count
+and CRC. Masks must be disjoint. Only assigned zones occupy channels.
+With both active, their member counts must sum to at most 14.
+
+Groups on the same zone require disjoint key ranges. Groups on opposite
+zones may cover identical keys, even with the same remembered ordinary
+channel. Recheck ordinary input conflicts when changing assignments.
+MPE takes precedence for marked groups. A numbered input outside the
+zone remains available for other groups. The original key selects the
+group and tracked sample on Note On, even if a later bend crosses a split.
+Use the existing VPCV sources for pressure (channel pressure), slide
+(CC74) and velocity. Save the configured defaults. Received RPN overrides,
+live expression and voice ownership are temporary.
+
+Earlier Vinculum files may contain an `A8 Vinculum MPE v1` comment.
+Open and convert these in Vinculum before an A8 save. A8 reads only
+the checksummed zone records for MPE settings.
+
+### Maps, ranges and group settings
+
+A positive direction puts low keys in Zone 1. A negative direction puts
+high keys there. Custom maps use the same live MinVoltage boundaries as
+banks. They have no implied tuning or spacing. For a new split whose
+higher range begins k semitones above the preset root, use floor(100k/12)
+hundredths of a volt, clamped inside ±500, and negate for positive direction.
+Preserve existing fractional boundaries when they already select the
+requested key. Test the unbent key before adding variation or bend.
+
+With `VPRange1 : 0 59` and `VPRange2 : 60 127`, both groups can use
+MIDI channel 1. Gaps are silent. An analog group compares the nearest
+key at gate rise and retains the continuous pitch. Endpoints 0 and 127
+leave the corresponding side open for analog notes beyond MIDI range.
+
+For n voices in ascending physical order, number the voices i = 0…n−1.
+Each signed offset is amount × (2i − n + 1)/(n − 1), rounded to the
+nearest integer with ties away from zero. Reverse the sign for level.
+Both lanes of a stereo voice receive the same offsets on top of their
+own settings. These offsets are temporary renderer values. Never add
+them to the saved channel parameters.
+
+For example, `VPPoly1 : 3 12 -1` with `VPAnalog1 : 7` assigns channels
+3 and 4 to group 1. TRIG 3 captures pitch from 3A. Each allocated voice
+keeps its signed pitch offset at 1200 cents per volt relative to 0 V.
+Gate Rise bank selection compares that offset with the same splits as
+MIDI. No semitone rounding or extra root transposition applies.
+
+For example, `VPTrim1 : 1 -120` selects Auto for group 1 and remembers
+−12.0 dB for Manual. Include this line in both the VPInfo count and CRC.
+Auto uses the number of member bits, including the master. For one through
+eight voices the gains in tenths of a dB are 0, −61, −96, −121, −140,
+−156, −170 and −181. See [Group trim](manual.html#group-trim).
+
+C and Z are one-based channel and zone digits, each 1–8. Channel masks
+use bit zero for channel 1. Consecutive K chunks start at 1 and hold
+32 bytes each except the last, which may be shorter. CV sources 0–5
+are velocity, note, CC, channel pressure, poly pressure and pitch bend.
+Curves 0–3 are linear, soft, hard and octave. Octave requires note input.
+
+A8 applies enabled VPCV records on assigned group inputs. An enabled
+numbered route overrides the corresponding per-voice default. The latter
+applies to physical lanes in routed groups. Incoming MIDI writes virtual
+voltages internally. No live controller state is stored. CC choices run
+from 0 to 119. As in Vinculum, stored selectors 120–127 resolve to 119.
+Malformed or duplicate destinations are inactive. Saving preserves
+untouched records, including disabled mappings. The panel's
+[MIDI Mapping](manual.html#midi-mapping) editor replaces only the selected
+destination. Clearing it or restoring all defaults removes its record.
+Editing these fields uses the existing format 19 mapping layout and
+preserves any newer format required by the group settings. The previous octave-bank
+build preserves VPCV without generating voltages. The wire layout and
+format number are unchanged. See [routing and priority](manual.html#midi-mapping).
+
+Marker hint bits have values 1 for automatic Loop Start, 2 for automatic
+Loop Length, 4 for explicit zero Sample Start and 8 for explicit zero
+Loop Start. Bits 1 and 8 are mutually exclusive. Hash the UTF-8 single-line
+JUCE JSON array of five strings for sample name, sample start, sample end,
+loop start and loop length as written. Convert numbers with juce::String.
+Use 0 for absent starts and −1 for other absent markers. A8 omits zero
+starts. Vinculum ignores stale hints if the signature changes.
+
+### Protection and memory
+
+The firmware checks the format marker, block size, line lengths, count and
+checksum. It carries unfamiliar unrelated VP records through group edits.
+Vinculum validates their meaning and rejects unsupported keys. A detectable
+partial read, broken block or newer format protects that preset against save
+as source or destination. Recover from a backup or repair the file off the
+module and reload the folder. Explicit preset erase still deletes a preset.
+A checksum cannot detect removal of both the format marker and entire block.
+
+The resident code keeps one reference byte per library slot and one for
+the working preset, plus one format byte per shared block. Up to 203 blocks of 8196 bytes each occupy
+1,663,788 bytes at 0x9b350000 through 0x9b4e632b, above the folder sector
+cache. Two spare blocks let a parser and a panel edit build replacements
+without changing snapshots used by queued saves. The extension image and
+BSS end by 0x9b140000, where the 4096-sector cache starts. Save As shares a reference. The foreground writer uses the queued
+library snapshot for both ordinary and extension data and checks the full
+write before replacing the file. No shared block work runs per audio sample.
+
+## Earlier formats
+
+3.04+c1 writes `ExtrasFormat : 18`. `ZoneTail<c>` is the outgoing
 zone fade in integer milliseconds: zero or an absent line means Off; 1–3000
 sets the duration. Earlier formats and all existing field meanings remain
 readable. Format 9 introduced ZoneTail up to 500 ms; format 10 extended it to

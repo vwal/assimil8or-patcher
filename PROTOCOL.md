@@ -1,4 +1,4 @@
-# Assimil8or 3.04+c1 MIDI remote control
+# Assimil8or 3.04+c2 MIDI remote control
 
 The Locutus MIDI expander carries Brandon Tallent’s SysEx protocol. A
 computer or sequencer can edit presets, browse the card, audition and assign
@@ -201,7 +201,7 @@ are documented because they are there; they are not a stable interface.
 | --- | --- |
 | 8 bytes | `SQA8PTCH` |
 | u32 | Protocol version |
-| 8 bytes | Build ID: names this exact software image |
+| 8 bytes | Build ID expected by the running app (raw bytes in filename order) |
 | u32 | CRC-32 of the software image |
 | u32 | Boot mode: 0 stable, 1 trial (see [Software update](#software-update)) |
 | u32 | Nonzero when the last trial failed and the module fell back |
@@ -210,8 +210,31 @@ are documented because they are there; they are not a stable interface.
 | u8, u8, u8 | Release: major, minor, patch (from version 1.0.0) |
 | u8 | Release flags: bit 0 development build; bit 1 stock-based custom release numbering |
 
+Read the extension state as well as the ID. Only state 1 confirms that the
+matching extension loaded. The wire layout is unchanged.
+
+Starting with the paired +c2 development builds, both patchers use
+`.a8patch` format 2. Take the first eight bytes of SHA-256 over the following
+bytes in order, with no separators.
+
+1. ASCII `A8PAIR2` followed by one zero byte.
+2. The complete patched app (637648 bytes for stock 3.04, including its
+   eight-byte loader header), with the ID and CRC slots zero.
+3. The full extension file, also with ID and CRC zero. BSS is excluded.
+
+Write the ID into both headers and use its lowercase hex in `ext-<ID>.bin`.
+Compute each CRC-32 with only that CRC field zero. The app CRC excludes its
+loader header. The extension CRC covers its whole file. The packaged result
+hashes cover both finished files individually. This detects accidental
+mix-ups. The ID and CRCs do not authenticate the publisher.
+
+Format 1 (+c1 and early +c2 trials) used only the app payload for the ID.
+Compare the loaded extension CRC too when distinguishing those builds.
+Use each release’s own patcher. The patch format is independent of the
+release manifest, MIDI protocol and preset formats.
+
 With bit 1 set, the version bytes give the stock major, stock minor and
-custom revision. Release **3.04+c1** reports version bytes `3, 4, 1` and
+custom revision. Release **3.04+c2** reports version bytes `3, 4, 2` and
 flags `2`. Bit 0 separately identifies a development build. Compare the
 eight-byte build ID to distinguish individual images. Without bit 1, read the bytes as major.minor.patch.
 
@@ -374,7 +397,14 @@ are cleared and the minimum voltages spread over 0–5 V. Reply: empty.
 **3C Save preset.** u8 preset number, or 0 for the current one. Samples
 assigned from other folders are copied into the active folder first, then
 the stock save runs. Reply: u8 the preset number, when the file is written.
-Allow two minutes.
+Allow two minutes. In 3.04+c2 the save also carries an existing
+[shared preset block, formats 19–25](PRESET_FORMAT.md), including playable
+ranges, voice variation, both MPE zones and per-group Lift settings. These settings have no separate SysEx Set IDs. A protected source or destination,
+or a rejected write request, returns `IO_ERROR`. Group membership and Follow are panel operations.
+Ordinary parameter edits, including SysEx, participate in active group
+links. Editing a member independently can set its local override. Save
+flushes pending link changes. A different front card needs a successful
+folder load before saving. See [card recovery](manual.html#load-save).
 
 **3E Stop channel.** u8 channel, and optionally u8 a zone to arm for an
 audition. Ends the channel's voice as Play Mode + channel does on the
@@ -753,7 +783,7 @@ its buffers in bounded chunks. On starts fresh, retaining all settings.
 The original IDs 200–247 are unchanged. These use acknowledged Set, as the
 other Mix controls do; no sequence-0 automation aliases are added.
 Mix stream kind 7 includes the inverse Reverb/Delay Off flags at bytes 161
-and 162 (0 On, 1 Off). Release 3.04+c1 includes the Fog selector at byte 163. Its earlier 163-byte
+and 162 (0 On, 1 Off). Release 3.04+c2 includes the Fog selector at byte 163. Its earlier 163-byte
 prefix keeps its meaning. Set 215 to 10 to select Fog; the acknowledged Set
 reply returns 10. In the raw stream the corresponding pair is byte 89 = 2
 (Rev Mod), byte 163 = 1. An absent flag in older streams reads as zero.
@@ -971,6 +1001,8 @@ had. Notes stop sounding during an update.
 | 19 | Reboot | `SQA8` | Empty, then the module restarts |
 | 1A | Direct install | `SQA8` | Empty: replaces the software without a trial |
 
+For a new pair, stage and commit the extension first, then update the app.
+The running app keeps its own extension until the matching app starts.
 Staging starts from the running image, so Block CRC identifies the
 4,096-byte blocks that differ, and only those need sending. After Commit, Reboot
 starts the trial. Identify then reports boot mode 1 and the new build ID;

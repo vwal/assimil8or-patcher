@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Custom firmware 3.04+c1 · Assimil8or</title><meta name="description" content="Scrubbable loops, pitch-preserving Speed and expanded sound design for Assimil8or. Browse the visual manual and printable guides.">
+<title>Custom firmware 3.04+c2 · Assimil8or</title><meta name="description" content="Poly groups, MPE, scrubbable loops and pitch-preserving Speed for Assimil8or. Browse the visual manual and printable guides.">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="assets/favicon.svg">
 <script src="assets/theme.js"></script><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast" id="top"><div class="bar">
 <a class="brand" href="index.html"><img alt="" width="28" height="28" src="assets/favicon.svg">Assimil8or</a>
@@ -14,8 +14,8 @@
 </div></header><main id="main" class="shell home"><section class="hero" aria-labelledby="page-title">
   <div class="hero-copy"><p class="eyebrow">Unofficial firmware · Rossum Electro-Music</p>
     <h1 id="page-title">Assimil8or<br><span>custom firmware.</span></h1>
-    <p class="release-line"><span>3.04+c1</span> First public release</p>
-    <p class="lede">Scrub a loop by hand, play it across the keyboard at a fixed speed, or let one zone fade into the next. Resample the selected channel or stereo pair straight into the next available zone.</p>
+    <p class="release-line"><span>3.04+c2</span> 5 December 2026</p>
+    <p class="lede">Play chords from a keyboard or one pitch CV and gate. Split bass and lead across the keys, or shape each note independently with MPE. Scrub a loop by hand, play it across the keyboard at a fixed speed, or let one zone fade into the next. Resample the selected channel or stereo pair straight into the next available zone.</p>
     <p class="byline">This edition combines our playback and performance controls with <a href="https://github.com/brandon-tallent/assimil8or-extended-firmware">Brandon Tallent’s extended firmware</a>, including Grain, Time Lock, EQ, filters, mix effects and Locutus MIDI control.</p>
     <div class="actions"><a class="button primary" href="manual.html">Open visual manual <span aria-hidden="true">→</span></a><a class="button secondary" href="#features">Explore features</a></div>
   </div>
@@ -32,14 +32,38 @@
 <p>Assimil8or runs its firmware from the rear microSD card. This method does not flash the module. Keep the original boot card and use a bootable duplicate for the custom firmware. To return to stock, power down, insert the original card, and power up again.</p></div></aside>
 <section class="resources" id="guides"><div class="section-title"><p class="eyebrow">Documentation</p><h2>At the module</h2></div><div class="guide-grid">
 <article class="guide-item visual"><h3>Visual manual</h3><p>Follow the panel buttons through their pages, with actual OLED captures beside the controls they explain.</p><a href="manual.html">Read online <span aria-hidden="true">→</span></a></article>
-<article class="guide-item"><h3>Reference guide</h3><p>A 29-page reference for playback, effects, preferences and MIDI, with a screen-by-screen guide to the front panel.</p><div class="paper-links"><a href="print/assimil8or-3.04-c1-reference-letter.pdf" aria-label="Reference guide PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c1-reference-a4.pdf" aria-label="Reference guide PDF, ISO A4">ISO A4 ↓</a></div></article>
-<article class="guide-item"><h3>Quick card</h3><p>A one-page map of the button cycles and hold gestures. Print it to keep beside the rack.</p><div class="paper-links"><a href="print/assimil8or-3.04-c1-quick-card-letter.pdf" aria-label="Quick card PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c1-quick-card-a4.pdf" aria-label="Quick card PDF, ISO A4">ISO A4 ↓</a></div></article>
+<article class="guide-item"><h3>Reference guide</h3><p>A 36-page reference for playback, effects, poly groups, MIDI and MPE, with a screen-by-screen guide to the front panel.</p><div class="paper-links"><a href="print/assimil8or-3.04-c2-reference-letter.pdf" aria-label="Reference guide PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c2-reference-a4.pdf" aria-label="Reference guide PDF, ISO A4">ISO A4 ↓</a></div></article>
+<article class="guide-item"><h3>Quick card</h3><p>A one-page map of the button cycles and hold gestures. Print it to keep beside the rack.</p><div class="paper-links"><a href="print/assimil8or-3.04-c2-quick-card-letter.pdf" aria-label="Quick card PDF, US Letter">US Letter ↓</a><a href="print/assimil8or-3.04-c2-quick-card-a4.pdf" aria-label="Quick card PDF, ISO A4">ISO A4 ↓</a></div></article>
 </div>
 <p class="technical-links">Technical references <a href="PREFERENCES.txt">Preferences and defaults</a> · <a href="PRESET_FORMAT.md">Preset fields</a> · <a href="PROTOCOL.md">Locutus MIDI protocol</a></p></section>
 <section class="feature-catalog" id="features" aria-labelledby="features-title">
   <h2 id="features-title">What’s new over stock 3.04</h2>
   <p class="feature-intro"><strong>This firmware includes every feature listed below.</strong> The boxed labels show where each feature came from. “Tallent + this edition” means we extended a feature from Brandon Tallent’s firmware.</p>
   <div class="feature-grid">
+    <article class="feature-group" id="feature-poly">
+      <h3>Polyphonic playing</h3>
+      <dl>
+        <dt>Poly groups <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Link settings across voices and keep individual overrides. Play chords through Locutus or allocate voices from one pitch CV and gate. A stereo pair takes one note. Choose whether to steal busy voices.</dd>
+        <dt>Key splits and octave banks <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Give bass and lead separate ranges. Track the played note across Normal, Wide or custom zone splits. Bends stay on the selected sample.</dd>
+        <dt>Voice variation and group trim <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Spread tuning, pan and level by voice. Leave headroom for chords with automatic or manual trim on the mix and effects sends.</dd>
+      </dl>
+    </article>
+    <article class="feature-group" id="feature-expression">
+      <h3>MIDI, MPE and monitoring</h3>
+      <dl>
+        <dt>MIDI Mapping <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Route velocity, note number, CCs, pressure or bend to CV inputs. Set the voltage range, curve and smoothing.</dd>
+        <dt>Single and dual MPE zones <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Play each note with independent expression. Assign groups to the lower or upper zone and check incoming notes in MPE Monitor.</dd>
+        <dt>Lift to Release <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Use key release velocity to shorten or lengthen a gated Native AR tail in ordinary Group MIDI or MPE.</dd>
+        <dt>Performance and card handling <span class="feature-origin" data-origin="custom">This edition</span></dt>
+        <dd>Check audio timing, panel response and MIDI traffic under Utilities. The module reconnects a reinserted front card automatically and checks the matching rear-card extension at startup.</dd>
+      </dl>
+    </article>
     <article class="feature-group" id="feature-loops">
       <h3>Scrubbing &amp; loop editing</h3>
       <dl>
@@ -112,12 +136,12 @@
 <section class="install-grid" id="installation"><div class="instructions"><p class="eyebrow">Installation</p><h2>Prepare a spare boot card</h2>
 <ol><li><strong>Back up both cards.</strong> Keep the working rear card and a copy of your front-card samples and presets. Start with a bootable duplicate of the rear card.</li>
 <li><strong>Build the matching pair.</strong> Supply your own official Assimil8or 3.04 ZIP or its extracted <code>app</code> to the browser patcher. It checks the stock file and verifies both outputs locally.</li>
-<li><strong>Fit the duplicate with power off.</strong> Copy <code>app</code> and its matching <code>ext-….bin</code> to the root of the duplicate, alongside its existing <code>MLO</code>. Keep the generated extension filename. Eject the card, insert it in the rear slot, then power up.</li>
-<li><strong>Check the extension loaded.</strong> Open PITCH and press again to reach Speed &amp; Loop. To revert, power down and refit the original rear card. You can also restore the stock <code>app</code> on a bootable duplicate. Keep separate copies of custom presets when returning to stock.</li></ol>
-</div><aside class="release-box" id="patcher"><p class="eyebrow">Firmware patch</p><h3>3.04+c1</h3><p>Build <strong><code>8aee5dcec731b276</code></strong></p>
+<li><strong>Fit the duplicate with power off.</strong> Copy <code>ext-771613ee3de7c306.bin</code> first and then <code>app</code> from the same ZIP to the root of the duplicate, alongside its existing <code>MLO</code>. Keep the generated extension filename. Eject the card, insert it in the rear slot, then power up.</li>
+<li><strong>Check the extension loaded.</strong> In UTILITIES → About this Module, look for <code>3.04+c2</code> and <code>OK 771613ee3de7c306</code>. If startup reports an extension error, power down and recopy the pair. To revert, power down and refit the original rear card. You can also restore the stock <code>app</code> on a bootable duplicate. Keep separate copies of custom presets when returning to stock.</li></ol>
+</div><aside class="release-box" id="patcher"><p class="eyebrow">Firmware patch</p><h3>3.04+c2</h3><p>Build <strong><code>771613ee3de7c306</code></strong></p>
 <a class="button primary" href="candidate.html">Open firmware patcher <span aria-hidden="true">→</span></a>
 <a class="stock-link" href="https://www.rossum-electro.com/pages/downloads">Stock 3.04 from Rossum ↗</a></aside></section>
-<section class="vinculum" id="vinculum"><img src="assets/vinculum.png" alt="" width="70" height="70"><div><p class="eyebrow">Companion app · Coming soon</p><h2>A8 Vinculum</h2><p>Vinculum is our desktop preset manager for Assimil8or. It supports this custom firmware’s preset settings and module preferences, including Scrub, Speed, Grain, filters, EQ, envelopes, zone transitions and mix effects. Audition a preset with MIDI notes and pitch bend before moving it to the front card.</p></div></section>
+<section class="vinculum" id="vinculum"><img src="assets/vinculum.png" alt="" width="70" height="70"><div><p class="eyebrow">Companion app · Coming soon</p><h2>A8 Vinculum</h2><p>Vinculum is our desktop preset manager for Assimil8or. It supports this custom firmware’s preset settings and module preferences, including Scrub, Speed, Grain, filters, EQ, envelopes, zone transitions and mix effects. Build poly groups, map octave banks and audition a preset with MIDI or MPE before moving it to the front card.</p><p><strong>A8 Vinculum for macOS will be released on <time datetime="2026-12-06">December 6, 2026</time>.</strong> We’ll post the download link on this page. The Windows version will follow within a week of the macOS release.</p></div></section>
 <section class="credits" id="credits"><h2>Credits &amp; licenses</h2><p>Brandon Tallent created the extended firmware and its original screen-by-screen guide. His work is MIT-licensed. The grain engine and the Fog stereo reverb draw on Émilie Gillet’s work on Mutable Instruments Beads. Rossum Electro-Music created Assimil8or and the stock firmware. This community edition is maintained independently by vwal.</p>
 <p>Our original additions use a <a href="legal/LICENSE.txt">custom MIT-style non-commercial license</a>. You can use, modify and share them freely, including to make music commercially. Rossum Electro-Music has express permission to incorporate, modify and commercially distribute our work in its official Assimil8or firmware and updates. Brandon Tallent’s and Émilie Gillet’s contributions retain their respective MIT licenses.</p>
 <p class="foot-nav"><a href="https://github.com/brandon-tallent/assimil8or-extended-firmware">Tallent’s project ↗</a><a href="https://brandon-tallent.github.io/assimil8or-extended-firmware/manual.html">Tallent’s manual ↗</a><a href="legal/FEATURE_ATTRIBUTION.md">Feature attribution</a><a href="legal/LICENSE.txt">Original-additions license</a><a href="legal/THIRD_PARTY_NOTICES.txt">MIT notices</a></p></section>

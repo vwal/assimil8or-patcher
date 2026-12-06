@@ -1,4 +1,4 @@
-ASSIMIL8OR 3.04+c1 · MODULE PREFERENCES
+ASSIMIL8OR 3.04+c2 · MODULE PREFERENCES
 
 Location: prefs.yml at the root of the REAR boot card (0:/prefs.yml).
 These are global module preferences, not front-card preset parameters.

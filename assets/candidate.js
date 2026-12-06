@@ -49,7 +49,7 @@
       const enc=new TextEncoder();
       const entries=[{name:'app',data:pair.app},{name:pair.extensionName,data:pair.extension},...Object.entries(globalThis.A8_NOTICES).map(([name,text])=>({name,data:enc.encode(text)}))];
       const zipped=engine.zipFiles(entries);if(current!==generation)return;
-      url=URL.createObjectURL(new Blob([zipped],{type:'application/zip'}));download.href=url;download.download=`assimil8or-3.04+c1-${pair.buildId}.zip`;
+      url=URL.createObjectURL(new Blob([zipped],{type:'application/zip'}));download.href=url;download.download=`assimil8or-3.04+c2-${pair.buildId}.zip`;
       stages.forEach((_,i)=>stage(i,'done'));result.hidden=false;apply.hidden=true;message('Official input and both output hashes verified. Download your matching firmware pair.','success');
     }catch(error){if(current!==generation)return;clearOutput();if(active>=0)stage(active,'error');message(error?.message||'The patch could not be completed. No download was created.','error');}
     finally{if(current===generation)setBusy(false);}
