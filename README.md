@@ -6,6 +6,6 @@ Release **3.04+c2** adds poly groups, analog and MIDI voice allocation, octave t
 
 The browser patcher uses your copy of the official Rossum 3.04 firmware to create the matching `app` and extension for a duplicate rear boot card. Copy `ext-771613ee3de7c306.bin` first and `app` last. Verify `OK 771613ee3de7c306` under Utilities → About this Module. To return to stock, power down and reinsert the original card. [Installation instructions](https://vwal.github.io/assimil8or-patcher/#installation)
 
-**A8 Vinculum** for macOS will be released on December 6, 2026. We’ll post the download link on the [Assimil8or firmware page](https://vwal.github.io/assimil8or-patcher/#vinculum). The Windows version will follow within a week of the macOS release.
+[**A8 Vinculum 3.5**](https://vwal.github.io/a8-vinculum/) is available for Apple silicon Macs running macOS 15 (Sequoia) or later. Edit presets, design waveforms and audition polyphonic MIDI and MPE instruments. The Windows 11 version is planned within a week of the Mac release. [Vinculum user guide](https://vwal.github.io/a8-vinculum/guide/)
 
 See the [license for original contributions](legal/LICENSE.txt), [feature credits](legal/FEATURE_ATTRIBUTION.md) and [third-party notices](legal/THIRD_PARTY_NOTICES.txt).
