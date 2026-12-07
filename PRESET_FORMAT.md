@@ -1,8 +1,10 @@
-# Assimil8or 3.04+c2 preset format
+# Assimil8or 3.04+c3 preset format
 
 Presets are Rossum's `prstNNN.yml` files with extra lines appended for the
 EQ, filter, grain, Speed and loop travel settings. Rossum's software ignores these lines and
 drops them on save. Lines at their defaults are not written.
+
+The preset format is unchanged from 3.04+c2. [Loop Boundaries](manual.html#loop-boundary-modes) is a global rear-card preference in 3.04+c3. Select the same mode on each module for matching playback.
 
 ## Shared card presets in formats 19–25
 
@@ -10,7 +12,7 @@ A8 and Vinculum share the same records. Format 20 adds group trim and format 21 
 Format 22 adds custom key maps, group ranges and voice variation. Format 23
 shares lower-zone MPE settings between Vinculum and A8. Format 24 adds
 upper-zone settings and simultaneous lower and upper operation. Format 25 adds release velocity (Lift) per group.
-In 3.04+c2,
+In 3.04+c2 and 3.04+c3,
 [CHANNELS → Poly Groups](manual.html#poly-groups) edits membership, masters and
 per-field overrides. Ordinary linked edits update the actual native and
 extension settings of the member channels. Save and Save As carry those

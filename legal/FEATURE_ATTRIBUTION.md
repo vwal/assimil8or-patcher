@@ -24,6 +24,10 @@ Upstream project: https://github.com/brandon-tallent/assimil8or-extended-firmwar
 
 ## Scrubbing & loop editing
 
+**Sample markers on the Loop screens** (This edition). Use the green Sample Start and red Sample End triangles above the waveform to place the loop between the sample markers, even when zoomed in.
+
+**Loop Boundaries** (This edition). Set one playback rule for all channels in Utilities → Preferences. Keep Native, shorten the loop at either marker with Mask, slide it inside with Clamp, or move a captured loop anywhere in the file with Free. Your programmed loop points stay intact.
+
 **Scrub & ScrIn** (This edition). Scrub starts playback inside the loop. ScrIn plays from the sample start and catches the playhead as it enters the loop. Move the loop live with DATA 2. SMOOTH gives these two modes a gentler transition.
 
 **Backward scrub & ping-pong** (This edition). When the moving loop end catches the playhead, choose a short playing window at the edge or a restart from the loop start. Set loop travel to Ping-pong to alternate direction at the boundaries, including with Speed or Grain.

@@ -1,4 +1,4 @@
-# Assimil8or 3.04+c2 MIDI remote control
+# Assimil8or 3.04+c3 MIDI remote control
 
 The Locutus MIDI expander carries Brandon Tallent’s SysEx protocol. A
 computer or sequencer can edit presets, browse the card, audition and assign
@@ -234,7 +234,7 @@ Use each release’s own patcher. The patch format is independent of the
 release manifest, MIDI protocol and preset formats.
 
 With bit 1 set, the version bytes give the stock major, stock minor and
-custom revision. Release **3.04+c2** reports version bytes `3, 4, 2` and
+custom revision. Release **3.04+c3** reports version bytes `3, 4, 3` and
 flags `2`. Bit 0 separately identifies a development build. Compare the
 eight-byte build ID to distinguish individual images. Without bit 1, read the bytes as major.minor.patch.
 
@@ -397,7 +397,7 @@ are cleared and the minimum voltages spread over 0–5 V. Reply: empty.
 **3C Save preset.** u8 preset number, or 0 for the current one. Samples
 assigned from other folders are copied into the active folder first, then
 the stock save runs. Reply: u8 the preset number, when the file is written.
-Allow two minutes. In 3.04+c2 the save also carries an existing
+Allow two minutes. In 3.04+c2 and 3.04+c3 the save also carries an existing
 [shared preset block, formats 19–25](PRESET_FORMAT.md), including playable
 ranges, voice variation, both MPE zones and per-group Lift settings. These settings have no separate SysEx Set IDs. A protected source or destination,
 or a rejected write request, returns `IO_ERROR`. Group membership and Follow are panel operations.
@@ -708,7 +708,7 @@ Three more IDs only read. Send them with any value.
 
 | ID | Reply in place of the stored value |
 | ---: | --- |
-| 170 | Engine state: u8 channel (`FF` off), u8 stereo pair, u8 grains sounding, u8 the voice's zone; u32 grains started, u32 skipped, u32 stolen (cut short to make room); s32 pitch step (frames per frame, Q25), u32 playhead frame, u32 the zone's first frame, u32 its frames; then the asking channel's parameters 161–169, 177 and 195 as s16 |
+| 170 | Engine state: u8 channel (`FF` off), u8 stereo pair, u8 grains sounding, u8 the voice's zone; u32 grains started, u32 skipped, u32 stolen (cut short to make room); s32 pitch step (frames per frame, Q25), u32 playhead frame, u32 first frame of the active grain source range, u32 frames in that range (can follow sample CV in Mask/Clamp or cover the file after Free capture); then the asking channel's parameters 161–169, 177 and 195 as s16 |
 | 171 | What is sounding, for a display: u8 channel (`FF` off), u8 zone, u16 zero, u32 the frame grains start at (`FFFFFFFF` while the voice is silent), then eight u32 grains: bits 0–26 the sample frame, 27–29 the window level in eighths, bit 30 backwards, bit 31 sounding |
 | 194 | The channel's routes: eight pairs of s8 source, s8 amount |
 
@@ -783,7 +783,7 @@ its buffers in bounded chunks. On starts fresh, retaining all settings.
 The original IDs 200–247 are unchanged. These use acknowledged Set, as the
 other Mix controls do; no sequence-0 automation aliases are added.
 Mix stream kind 7 includes the inverse Reverb/Delay Off flags at bytes 161
-and 162 (0 On, 1 Off). Release 3.04+c2 includes the Fog selector at byte 163. Its earlier 163-byte
+and 162 (0 On, 1 Off). Release 3.04+c3 includes the Fog selector at byte 163. Its earlier 163-byte
 prefix keeps its meaning. Set 215 to 10 to select Fog; the acknowledged Set
 reply returns 10. In the raw stream the corresponding pair is byte 89 = 2
 (Rev Mod), byte 163 = 1. An absent flag in older streams reads as zero.

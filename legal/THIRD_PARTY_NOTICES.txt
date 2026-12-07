@@ -1,5 +1,5 @@
-THIRD-PARTY NOTICES - ASSIMIL8OR CUSTOM FIRMWARE 3.04+c2
-Build 771613ee3de7c306
+THIRD-PARTY NOTICES - ASSIMIL8OR CUSTOM FIRMWARE 3.04+c3
+Build d03595f56a39840c
 
 This independent merged edition includes substantial code and features by
 Brandon Tallent. His original work remains under the MIT license below.

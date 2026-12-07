@@ -49,3 +49,21 @@ code,.eyebrow,.release-line span,.preview-cap,.screen-tabs,.manual-route,.featur
 .reverb-algorithms th,.reverb-algorithms td{padding:.35rem .7rem .35rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .reverb-algorithms th[scope=row]{white-space:nowrap;font-weight:600}
 .reverb-algorithms thead th{color:var(--muted);font-size:.85rem}
+
+.whats-new{margin:1.35rem 0;max-width:84ch}
+.whats-new strong{color:var(--accent);margin-right:.4rem}
+.history{margin:clamp(2.5rem,5vw,4.4rem) 0}
+.history h2{margin-bottom:1.05rem}
+.history details{border-top:1px solid var(--line)}
+.history details:last-child{border-bottom:1px solid var(--line)}
+.history summary{padding:.95rem .25rem;font-weight:550}
+.history summary::marker,.history summary strong{color:var(--accent)}
+.history summary strong{margin-left:.35rem}
+.history summary:hover{text-decoration:underline;text-underline-offset:.22em}
+.history p,.history ul{max-width:76ch;margin:0 1rem 1rem 1.55rem}
+.history ul{padding-left:1.15rem}
+.history li+li{margin-top:.4rem}
+.screen-tabs{flex-wrap:wrap}
+.feature-tags{flex-wrap:wrap;max-width:100%}
+
+.skip:not(:focus){clip-path:inset(50%)}

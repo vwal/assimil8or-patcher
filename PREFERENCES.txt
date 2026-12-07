@@ -1,4 +1,4 @@
-ASSIMIL8OR 3.04+c2 · MODULE PREFERENCES
+ASSIMIL8OR 3.04+c3 · MODULE PREFERENCES
 
 Location: prefs.yml at the root of the REAR boot card (0:/prefs.yml).
 These are global module preferences, not front-card preset parameters.
@@ -12,6 +12,35 @@ full travel. Press DATA 1 to save. Tiny motion is ignored and slow motion
 accumulates. This works with pickup On or Off; no pickup marker appears.
 The movement buffer is fixed in this build and adds no prefs.yml key.
 
+Loop Boundaries applies to every channel. In Utilities > Preferences, select
+Loop Boundaries below Soft Pickup, press DATA 1, choose a mode and press
+DATA 1 again to save. DATA 2 also selects a mode by quarter of its travel.
+The choice changes playback without rewriting the programmed loop.
+
+  0  Native   Keep the original behaviour. Sample Start sets the initial
+              position and Sample End can stop playback before Loop End.
+  1  Mask     Play the portion inside the sample limits. At either edge,
+              keep a minimum loop of four frames. Moving back restores
+              the length hidden by the boundary.
+  2  Clamp    Keep the loop inside the limits by sliding it as a whole.
+              If it is longer than the sample range, use that range.
+  3  Free     Once playback enters the loop, it can follow the loop beyond
+              either sample limit, up to the edges of the audio file.
+
+Native is the default. Normal gate release still applies. For a preset
+that relies on a particular mode, set it on each module used for playback.
+
+Mask and Clamp use the current sample and loop limits after CV. If the
+sample range falls below four frames, there is no room for a legal loop.
+The Loop screens show the fitted window before modulation. The numbers
+still show the programmed values. With Clamp, turning past a marker can
+leave the window parked there until the requested position moves back.
+
+Free keeps the usual lead-in for ordinary loops and ScrIn. The head must
+reach the loop before Sample End. Scrub can enter immediately. A new
+trigger or zone starts capture afresh. Moving a loop cannot revive a voice
+that already stopped.
+
 The module now saves its native and custom settings together. During a save it
 uses A8V-YAML.* files beside prefs.yml. Reopening the rear card on the module
 lets the firmware recover an interrupted replacement. The same mechanism
@@ -21,10 +50,11 @@ on a damaged card, keep a copy of the directory, including the recovery files.
 Power down the module before removing the rear card. Edit prefs.yml as plain
 text, eject the card from the computer, and return it to the module before
 powering up. Keep the five native lines and your HighContrast choice. The
-following example gives the defaults for SoftPickup and the nine file-only
+following example gives the defaults for SoftPickup, LoopBoundaries and other
 settings.
 
 SoftPickup : 0
+LoopBoundaries : 0
 PickupSensitivity : 100
 PickupApproachWidth : 10
 PickupIndicatorTimeout : 1500
@@ -39,6 +69,7 @@ Use SoftPickup : 1 to enable pickup.
 
 KEY                         DEFAULT   RANGE       MEANING
 SoftPickup                  0         0..1        0 Off / 1 On
+LoopBoundaries              0         0..3        Native / Mask / Clamp / Free
 PickupSensitivity           100       1..1000     Percent of the tested cap
 PickupApproachWidth         10        1..100      Percent of full knob travel
 PickupIndicatorTimeout      1500      100..10000  Milliseconds
@@ -168,13 +199,13 @@ FILE RULES
   if there are duplicates, the last valid value wins.
 - Keep this small preferences file below 1,024 bytes. Only complete lines
   within the first 1,024 bytes are read by the extension preference parser.
-- Saving any Preferences item rewrites the five native values and all eleven
-  extension keys above. Custom numeric values survive that save. Comments and
+- Saving any Preferences item rewrites the five native values and the custom
+  keys above. Custom numeric values survive that save. Comments and
   unknown keys are not preserved by the native writer.
 - Stock 3.04 drops unrecognized extension keys when saving. Tallent's
   firmware supports HighContrast. Other custom keys depend on the firmware
   that last saved the card. Global preferences are separate from preset extras.
 - High Contrast and scrub smoothing run in the resident app. Pickup, its
-  indicator, and left-scrub holding require the matching ext-<build ID>.bin
+  indicator, and left-scrub holding require the matching ext-d03595f56a39840c.bin
   companion; without it, DATA 2 follows native operation even if SoftPickup
   is saved as 1, and ScrubLeftHoldMs has no effect.
